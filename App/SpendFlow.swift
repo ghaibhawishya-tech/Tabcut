@@ -21,7 +21,7 @@ enum SpendFlow {
         if parsed == nil || parsed?.hasCounterparty == false {
             entry = await fallback(message, source: source, parsed: parsed) ?? parsed
         }
-        guard let entry else { return "No completed rupee transaction found. Check the message in PaisaTide." }
+        guard let entry else { return "No completed rupee transaction found. Check the message in Tabcut." }
         let demo = source == .demo
         let result = try await vault(demo).change { $0.add(entry) }
         NotificationCenter.default.post(name: .ledgerChanged, object: nil)
@@ -114,7 +114,7 @@ enum SpendFlow {
         guard enabled, try await center.requestAuthorization(options: [.alert, .sound]) else { return }
         let note = UNMutableNotificationContent()
         note.title = "Any cash spends today?"
-        note.body = "Open PaisaTide to add a cash payment."
+        note.body = "Open Tabcut to add a cash payment."
         let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: 21), repeats: true)
         try await center.add(.init(identifier: "nightly-cash", content: note, trigger: trigger))
     }

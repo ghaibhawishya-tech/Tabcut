@@ -29,7 +29,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: PaisaTide
+        CFBundleDisplayName: Tabcut
         UILaunchScreen: {}
         NSSupportsLiveActivities: true
         CFBundleURLTypes:

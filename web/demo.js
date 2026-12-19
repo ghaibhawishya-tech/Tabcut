@@ -40,7 +40,7 @@ function show(next, moveFocus = false) {
   spent.textContent = stage === 3 ? '₹2,000' : '₹0';
   const descriptions = [
     'Start with a sample UPI payment.',
-    'PaisaTide caught the text through Shortcuts.',
+    'Tabcut caught the text through Shortcuts.',
     'Pick a category for Rahul’s payment.',
     'Saved. Your daily budget has updated.'
   ];
@@ -49,7 +49,7 @@ function show(next, moveFocus = false) {
     '<span class="label">BANK SMS · NOW</span><h3>Payment caught</h3><p>₹2,000 debited via UPI to Rahul.</p><button data-action="review" type="button">Review payment →</button>',
     '<span class="label">NEEDS YOUR TOUCH</span><h3>₹2,000 to Rahul</h3><p>What was this?</p><div class="categories">' +
       categories.map(value => '<button type="button" data-category="' + value + '">' + value + '</button>').join('') + '</div>',
-    '<span class="label">✓ PAYMENT SORTED</span><h3>Rahul · ' + category + '</h3><p>PaisaTide will remember this category next time.</p><button data-action="reset" type="button">↻ Run it again</button>'
+    '<span class="label">✓ PAYMENT SORTED</span><h3>Rahul · ' + category + '</h3><p>Tabcut will remember this category next time.</p><button data-action="reset" type="button">↻ Run it again</button>'
   ];
   status.textContent = descriptions[stage];
   activity.innerHTML = '<div class="phone-card">' + scenes[stage] + '</div>';

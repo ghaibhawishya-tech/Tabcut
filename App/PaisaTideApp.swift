@@ -30,7 +30,7 @@ extension Notification.Name { static let openTide = Notification.Name("openTide"
 struct PaisaTideApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
     var body: some Scene {
-        WindowGroup { TideHome().preferredColorScheme(.dark).tint(.mint) }
+        WindowGroup { TideHome().preferredColorScheme(.light).tint(CutPalette.ink) }
     }
 }
 
@@ -70,7 +70,7 @@ struct TideHome: View {
                 VStack(alignment: .leading, spacing: 22) {
                     header
                     if demo {
-                        Label("Demo ledger", systemImage: "sparkles").font(.caption.weight(.semibold)).foregroundStyle(.mint)
+                        Label("Demo ledger", systemImage: "sparkles").font(.caption.weight(.semibold)).foregroundStyle(CutPalette.ink)
                     }
                     switch page {
                     case .today: today
@@ -86,11 +86,7 @@ struct TideHome: View {
             }
             .scrollIndicators(.hidden)
         }
-        .background {
-            Color.black.ignoresSafeArea()
-            RadialGradient(colors: [Color(red: 0.04, green: 0.21, blue: 0.19), .clear],
-                           center: .top, startRadius: 12, endRadius: 470).ignoresSafeArea()
-        }
+        .background(CutPalette.paper.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) { tabs }
         .task(id: demo) { await reload() }
         .onChange(of: phase) { _, phase in if phase == .active { Task { await reload() } } }
@@ -129,21 +125,21 @@ struct TideHome: View {
         .sheet(item: $selection) { entry in
             NavigationStack {
                 ScrollView { question(entry, all: true).padding(24) }
-                    .background(Color.black.ignoresSafeArea())
+                    .background(CutPalette.paper.ignoresSafeArea())
                     .navigationTitle("Transaction").navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { selection = nil } } }
             }
         }
-        .alert("PaisaTide", isPresented: Binding(get: { status != nil }, set: { if !$0 { status = nil } })) {
+        .alert("Tabcut", isPresented: Binding(get: { status != nil }, set: { if !$0 { status = nil } })) {
             Button("OK") { status = nil }
         } message: { Text(status ?? "") }
     }
 
     private var header: some View {
         HStack {
-            Image(systemName: "drop.fill").foregroundStyle(.mint)
-                .frame(width: 34, height: 34).background(.mint.opacity(0.15), in: Circle()).accessibilityHidden(true)
-            Text("PaisaTide").font(.system(.title3, design: .rounded, weight: .bold))
+            Image(systemName: "scissors").font(.headline).foregroundStyle(CutPalette.ink)
+                .frame(width: 35, height: 35).background(CutPalette.lime).accessibilityHidden(true)
+            Text("Tabcut").font(.system(.title, weight: .black)).tracking(-1.7)
             Spacer()
             Menu {
                 Button("Cash expense", systemImage: "banknote") { sheet = .cash }
@@ -152,7 +148,7 @@ struct TideHome: View {
                 Button("SMS setup", systemImage: "slider.horizontal.3") { sheet = .setup }
             } label: {
                 Image(systemName: "plus").font(.title3.weight(.medium)).frame(width: 45, height: 45)
-                    .background(.white.opacity(0.09), in: Circle())
+                    .background(CutPalette.orchid).overlay(Rectangle().strokeBorder(CutPalette.ink, lineWidth: 1))
             }.accessibilityLabel("Add or set up")
         }
     }
@@ -162,23 +158,26 @@ struct TideHome: View {
             TimelineView(.periodic(from: .now, by: 60)) { context in
                 let amount = ledger.safeToday(on: context.date)
                 Button { sheet = .budget } label: {
-                    VStack(spacing: 11) {
-                        Text("SAFE TO SPEND TODAY").font(.caption.weight(.semibold)).tracking(2).foregroundStyle(.mint)
+                    VStack(alignment: .leading, spacing: 9) {
+                        Text("Safe to spend today").font(.headline.weight(.heavy))
                         Text(amount.map(rupees) ?? "—")
-                            .font(.system(size: 62, weight: .semibold, design: .rounded))
+                            .font(.system(.largeTitle, weight: .black))
+                            .fontWidth(.condensed)
+                            .monospacedDigit()
+                            .scaleEffect(1.24, anchor: .leading)
+                            .padding(.vertical, 5)
                             .contentTransition(reduceMotion ? .identity : .numericText())
-                            .minimumScaleFactor(0.42).lineLimit(1)
-                        Text(amount == nil ? "Set your budget" : "Through \(ledger.budget.until.formatted(.dateTime.day().month(.abbreviated)))")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .minimumScaleFactor(0.56).lineLimit(1)
+                        Text(amount == nil ? "Set your budget ↗" : "Through \(ledger.budget.until.formatted(.dateTime.day().month(.abbreviated)))")
+                            .font(.footnote.weight(.semibold))
                     }
-                    .padding(27).frame(maxWidth: .infinity, minHeight: 239)
-                    .background {
-                        Ellipse().inset(by: 10).strokeBorder(
-                            AngularGradient(colors: [.clear, .mint.opacity(0.75), .cyan.opacity(0.12), .mint, .clear], center: .center),
-                            lineWidth: 2
-                        ).shadow(color: .mint.opacity(0.6), radius: 14)
-                        Ellipse().fill(.mint.opacity(0.07)).padding(22)
+                    .foregroundStyle(CutPalette.ink)
+                    .padding(21).padding(.trailing, 22).frame(maxWidth: .infinity, minHeight: 164, alignment: .leading)
+                    .background(CutPalette.orchid)
+                    .overlay(alignment: .trailing) {
+                        Rectangle().fill(CutPalette.lime).frame(width: 12).accessibilityHidden(true)
                     }
+                    .overlay(Rectangle().strokeBorder(CutPalette.ink))
                 }.buttonStyle(.plain)
                 HStack(spacing: 10) {
                     metric("Spent today", rupees(entries.filter { Calendar.current.isDate($0.date, inSameDayAs: context.date) && !$0.credit && $0.bucket != .ignore }.reduce(0) { $0 + $1.amount }), icon: "arrow.up.right")
@@ -193,19 +192,19 @@ struct TideHome: View {
             } else if entries.isEmpty {
                 Button { sheet = .setup } label: {
                     HStack(spacing: 14) {
-                        Image(systemName: "text.bubble").foregroundStyle(.mint)
+                        Image(systemName: "text.bubble").foregroundStyle(CutPalette.ink)
                         VStack(alignment: .leading, spacing: 5) {
                             Text("Catch your first spend").font(.headline)
                             Text("Set up bank SMS or try the Rahul demo.").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.caption)
-                    }.glass()
+                    }.ledgerPanel()
                 }.buttonStyle(.plain)
             }
             if !entries.isEmpty {
                 heading("Recent activity")
-                VStack(spacing: 0) { ForEach(entries.prefix(5)) { row($0) } }.glass()
+                VStack(spacing: 0) { ForEach(entries.prefix(5)) { row($0) } }.ledgerPanel()
             }
         }
     }
@@ -215,9 +214,9 @@ struct TideHome: View {
             heading("Review", hint: "\(pending.count) waiting")
             if let first = pending.first {
                 question(first)
-                ForEach(pending.dropFirst()) { row($0).glass() }
+                ForEach(pending.dropFirst()) { row($0).ledgerPanel() }
             } else {
-                Label("You’re all caught up.", systemImage: "checkmark.circle").glass()
+                Label("You’re all caught up.", systemImage: "checkmark.circle").ledgerPanel()
             }
         }
     }
@@ -226,14 +225,14 @@ struct TideHome: View {
         let grouped = Dictionary(grouping: entries.filter { $0.hasCounterparty && $0.source != .cash && $0.bucket != .ignore }, by: \.key)
         return VStack(alignment: .leading, spacing: 13) {
             heading("People")
-            if grouped.isEmpty { Text("People appear after your first named payment.").glass() }
+            if grouped.isEmpty { Text("People appear after your first named payment.").ledgerPanel() }
             ForEach(grouped.keys.sorted(), id: \.self) { key in
                 if let history = grouped[key], let first = history.first {
                     DisclosureGroup {
                         ForEach(history) { row($0) }
                     } label: {
                         Label(first.payee, systemImage: "person.crop.circle.fill").font(.headline)
-                    }.glass()
+                    }.ledgerPanel()
                 }
             }
         }
@@ -260,13 +259,13 @@ struct TideHome: View {
                         Spacer()
                         Text(rupees(items.reduce(0) { $0 + $1.amount })).monospacedDigit()
                     }
-                }.glass()
+                }.ledgerPanel()
             }
             let credits = current.filter(\.credit)
             if !credits.isEmpty {
                 DisclosureGroup("Credits · \(rupees(credits.reduce(0) { $0 + $1.amount }))") {
                     ForEach(credits) { row($0) }
-                }.glass()
+                }.ledgerPanel()
             }
         }
     }
@@ -281,12 +280,12 @@ struct TideHome: View {
                         Image(systemName: item.icon).font(.system(size: 17, weight: .semibold))
                         Text(item.rawValue).font(.caption2.weight(.medium))
                     }.frame(maxWidth: .infinity, minHeight: 50)
-                        .foregroundStyle(page == item ? Color.mint : .secondary)
-                        .background(page == item ? .mint.opacity(0.10) : .clear, in: Capsule())
+                        .foregroundStyle(page == item ? CutPalette.ink : .secondary)
+                        .background(page == item ? CutPalette.lime : .clear)
                 }.buttonStyle(.plain).accessibilityAddTraits(page == item ? .isSelected : [])
             }
-        }.padding(5).background(.ultraThinMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.12)))
+        }.padding(5).background(CutPalette.paper)
+            .overlay(alignment: .top) { Rectangle().fill(CutPalette.ink).frame(height: 1) }
             .padding(.horizontal, 21).padding(.vertical, 6)
     }
 
@@ -325,7 +324,7 @@ struct TideHome: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                Image(systemName: "drop.fill").font(.title2).foregroundStyle(.mint)
+                Image(systemName: "scissors").font(.title2).foregroundStyle(CutPalette.ink)
             }
             if !entry.credit {
                 Text(entry.bucket == nil ? "What was this?" : "Change category").font(.subheadline)
@@ -341,9 +340,9 @@ struct TideHome: View {
                         } label: {
                             Label(bucket.rawValue, systemImage: bucket.icon).font(.subheadline.weight(.semibold))
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .foregroundStyle(bucket.tint)
-                                .background(bucket.tint.opacity(0.15), in: Capsule())
-                                .overlay(Capsule().strokeBorder(bucket.tint.opacity(0.25)))
+                                .foregroundStyle(bucket.ledgerInk)
+                                .background(bucket.tint.opacity(0.12))
+                                .overlay(Rectangle().strokeBorder(bucket.tint.opacity(0.3)))
                         }.buttonStyle(.plain)
                     }
                 }
@@ -359,13 +358,13 @@ struct TideHome: View {
                     }
                 }
             }.font(.footnote).padding(.top, 2)
-        }.glass()
+        }.ledgerPanel()
     }
 
     func row(_ entry: Entry) -> some View {
         Button { selection = entry } label: {
             HStack(spacing: 12) {
-                let tint = entry.bucket?.tint ?? .mint
+                let tint = entry.bucket?.ledgerInk ?? CutPalette.ink
                 Image(systemName: entry.bucket?.icon ?? "drop")
                     .foregroundStyle(tint).frame(width: 39, height: 39)
                     .background(tint.opacity(0.12), in: Circle())
@@ -382,13 +381,13 @@ struct TideHome: View {
     func metric(_ label: String, _ value: String, icon: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(label, systemImage: icon).font(.caption).foregroundStyle(.secondary)
-            Text(value).font(.system(.title2, design: .rounded, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
-        }.frame(maxWidth: .infinity, alignment: .leading).glass()
+            Text(value).font(.system(.title2, weight: .heavy)).tracking(-0.7).lineLimit(1).minimumScaleFactor(0.6)
+        }.frame(maxWidth: .infinity, alignment: .leading).ledgerPanel()
     }
 
     func heading(_ title: String, hint: String? = nil) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.system(.title2, design: .rounded, weight: .semibold))
+            Text(title).font(.system(.title2, weight: .heavy)).tracking(-0.7)
             Spacer()
             if let hint { Text(hint).font(.caption).foregroundStyle(.secondary) }
         }.accessibilityAddTraits(.isHeader)
@@ -417,13 +416,20 @@ struct TideHome: View {
 }
 
 extension View {
-    func glass() -> some View {
+    func ledgerPanel() -> some View {
         self.padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
-                RoundedRectangle(cornerRadius: 23)
-                    .fill(LinearGradient(colors: [.white.opacity(0.09), .white.opacity(0.037)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .overlay(RoundedRectangle(cornerRadius: 23).strokeBorder(.white.opacity(0.13)))
+            .background(CutPalette.sheet)
+            .overlay(alignment: .top) {
+                Rectangle().fill(CutPalette.ink.opacity(0.35)).frame(height: 1)
             }
     }
+}
+
+enum CutPalette {
+    static let paper = Color(red: 0.98, green: 0.97, blue: 0.95)
+    static let sheet = Color(red: 1, green: 0.995, blue: 0.98)
+    static let ink = Color(red: 0.09, green: 0.075, blue: 0.10)
+    static let orchid = Color(red: 0.82, green: 0.64, blue: 0.97)
+    static let lime = Color(red: 0.82, green: 0.99, blue: 0.24)
 }

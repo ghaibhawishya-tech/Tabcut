@@ -1,13 +1,13 @@
-# PaisaTide
+# Tabcut
 
-PaisaTide is a private, iPhone-first expense tracker for UPI payments. It catches a bank text through Shortcuts, asks about unfamiliar payees, and remembers the answer for next time.
+Tabcut is a private, iPhone-first expense tracker for UPI payments. It catches a bank text through Shortcuts, asks about unfamiliar payees, and remembers the answer for next time.
 
 ## Run it on your iPhone
 
 1. Install Xcode 26 or later. On macOS 26.5, download Xcode 26.6 from [Apple Developer Downloads](https://developer.apple.com/download/all/?q=Xcode%2026.6). Use a version compatible with both your Mac and the iPhone’s iOS version. The app requires iOS 18 or later.
 2. Open `PaisaTide.xcodeproj`. In **Xcode → Settings → Accounts**, add your Apple Account.
 3. Under **Signing & Capabilities**, select your team on both the **PaisaTide** and **TideWidget** targets. A Personal Team is sufficient for local testing. If your team needs different bundle IDs, keep the extension ID prefixed by the app ID.
-4. Connect your unlocked iPhone, approve **Trust This Computer**, and enable **Settings → Privacy & Security → Developer Mode** if prompted. Select your iPhone with the PaisaTide scheme and press **⌘R**.
+4. Connect your unlocked iPhone, approve **Trust This Computer**, and enable **Settings → Privacy & Security → Developer Mode** if prompted. Select your iPhone with the `PaisaTide` scheme and press **⌘R**.
 5. Tap **+ → SMS setup → Try the Rahul demo**. Pick **Rent** and check that the transaction appears in Today. Run the demo again to see the category applied automatically. Demo entries live separately from real entries.
 6. Follow **SMS setup** on the device to create the personal Message automation. Send a ₹1 UPI payment and verify the parsed amount, source, and last-caught time. Test with the phone locked and unlocked and check the expanded Dynamic Island on an iPhone that has one.
 

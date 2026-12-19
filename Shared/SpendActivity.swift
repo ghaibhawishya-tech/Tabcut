@@ -50,3 +50,17 @@ struct CategorizeSpend: LiveActivityIntent {
         return .result()
     }
 }
+
+extension Bucket {
+    var ledgerInk: Color {
+        switch self {
+        case .rent: Color(red: 0.34, green: 0.17, blue: 0.57)
+        case .lent: Color(red: 0.42, green: 0.28, blue: 0.06)
+        case .split, .travel: Color(red: 0.07, green: 0.32, blue: 0.49)
+        case .food: Color(red: 0.55, green: 0.21, blue: 0.12)
+        case .shopping: Color(red: 0.53, green: 0.15, blue: 0.36)
+        case .income, .refund: Color(red: 0.09, green: 0.37, blue: 0.24)
+        default: Color(red: 0.28, green: 0.25, blue: 0.32)
+        }
+    }
+}

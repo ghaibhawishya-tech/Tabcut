@@ -16,16 +16,16 @@ struct SetupPanel: View {
                 VStack(alignment: .leading, spacing: 9) {
                     Label(lastShortcut == nil ? "Waiting for a bank text" : "SMS catcher active",
                           systemImage: lastShortcut == nil ? "dot.radiowaves.left.and.right" : "checkmark.circle.fill")
-                        .font(.headline).foregroundStyle(.mint)
+                        .font(.headline).foregroundStyle(CutPalette.ink)
                     if let lastShortcut { Text("Last caught \(lastShortcut.formatted(date: .abbreviated, time: .shortened))") }
-                    Text("PaisaTide reads the text on your iPhone and saves the transaction. The original SMS stays in Messages.")
+                    Text("Tabcut reads the text on your iPhone and saves the transaction. The original SMS stays in Messages.")
                         .foregroundStyle(.secondary)
-                }.glass()
+                }.ledgerPanel()
                 VStack(alignment: .leading, spacing: 11) {
                     Button("Allow review notifications", systemImage: "bell") {
                         Task {
                             let allowed = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
-                            message = allowed ? "Review notifications are enabled." : "Enable PaisaTide notifications in Settings."
+                            message = allowed ? "Review notifications are enabled." : "Enable Tabcut notifications in Settings."
                         }
                     }
                     Button("Open Shortcuts", systemImage: "square.on.square") {
@@ -34,7 +34,7 @@ struct SetupPanel: View {
                     Divider()
                     Text("In Shortcuts, open Automation, tap +, and choose Message.")
                     Text("Set Message Contains to a word from your bank’s debit SMS, such as “debited”. Choose Run Immediately.")
-                    Text("Create a blank automation. Add PaisaTide’s Import Bank Message action. Set its Message field to the Shortcut Input’s message text or Content detail.")
+                    Text("Create a blank automation. Add Tabcut’s Import Bank Message action. Set its Message field to the Shortcut Input’s message text or Content detail.")
                     Button("Copy “debited”", systemImage: "document.on.document") {
                         UIPasteboard.general.string = "debited"
                         message = "Filter copied."
@@ -42,7 +42,7 @@ struct SetupPanel: View {
                     Text("Send a ₹1 UPI payment if you want to test with your bank. Check for a new transaction and confirm the last-caught time above.")
                     Text("If nothing arrives, confirm the bank sent an SMS, match the filter to its wording, and check the action received the message text. Repeat with a separate trigger for credit messages.")
                         .font(.footnote).foregroundStyle(.secondary)
-                }.font(.subheadline).glass()
+                }.font(.subheadline).ledgerPanel()
                 VStack(alignment: .leading, spacing: 12) {
                     Button("Try the Rahul demo", systemImage: "sparkles") { Task { await tryDemo() } }
                     Toggle("Show demo ledger", isOn: $demo)
@@ -54,8 +54,8 @@ struct SetupPanel: View {
                                 catch { message = error.localizedDescription }
                             }
                         }
-                }.glass()
-                if let message { Text(message).font(.footnote).foregroundStyle(.mint) }
+                }.ledgerPanel()
+                if let message { Text(message).font(.footnote).foregroundStyle(CutPalette.ink) }
             }.padding(20)
         }
         .navigationTitle("SMS setup")
