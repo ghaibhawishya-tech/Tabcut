@@ -36,20 +36,20 @@ function show(next, moveFocus = false) {
     if (index === stage) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   });
-  updateBalance(stage === 3 ? 650 : 850);
-  spent.textContent = stage === 3 ? '₹2,000' : '₹0';
+  updateBalance(stage === 3 ? 800 : 850);
+  spent.textContent = stage === 3 ? '₹500' : '₹0';
   const descriptions = [
     'Start with a sample UPI payment.',
     'Tabcut caught the text through Shortcuts.',
-    'Pick a category for Rahul’s payment.',
+    'New amount. Tabcut asks what this payment was.',
     'Saved. Your daily budget has updated.'
   ];
   const scenes = [
-    '<span class="label">UPI PAYMENT</span><h3>₹2,000 to Rahul</h3><p>Send a sample payment to see what happens.</p><button data-action="pay" type="button">Simulate payment ↗</button>',
-    '<span class="label">BANK SMS · NOW</span><h3>Payment caught</h3><p>₹2,000 debited via UPI to Rahul.</p><button data-action="review" type="button">Review payment →</button>',
-    '<span class="label">NEEDS YOUR TOUCH</span><h3>₹2,000 to Rahul</h3><p>What was this?</p><div class="categories">' +
+    '<span class="label">UPI PAYMENT</span><h3>₹500 to Rahul</h3><p>Rahul’s ₹15,000 rent has a monthly pattern. What if you pay ₹500?</p><button data-action="pay" type="button">Simulate payment ↗</button>',
+    '<span class="label">BANK SMS · NOW</span><h3>Payment caught</h3><p>₹500 to Rahul is a different amount from the usual ₹15,000 rent.</p><button data-action="review" type="button">Review payment →</button>',
+    '<span class="label">NEEDS YOUR TOUCH</span><h3>₹500 to Rahul</h3><p>What was this?</p><div class="categories">' +
       categories.map(value => '<button type="button" data-category="' + value + '">' + value + '</button>').join('') + '</div>',
-    '<span class="label">✓ PAYMENT SORTED</span><h3>Rahul · ' + category + '</h3><p>Tabcut will remember this category next time.</p><button data-action="reset" type="button">↻ Run it again</button>'
+    '<span class="label">✓ PAYMENT SORTED</span><h3>Rahul · ' + category + '</h3><p>Saved as ' + category + '. A different amount or timing may need review.</p><button data-action="reset" type="button">↻ Run it again</button>'
   ];
   status.textContent = descriptions[stage];
   activity.innerHTML = '<div class="phone-card">' + scenes[stage] + '</div>';

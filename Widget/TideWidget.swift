@@ -55,7 +55,7 @@ struct TideWidget: Widget {
     func choices(_ context: ActivityViewContext<SpendActivity>, light: Bool = false) -> some View {
         if context.state.category == nil {
             HStack(spacing: 5) {
-                ForEach(Bucket.suggestions, id: \.self) { bucket in
+                ForEach(context.attributes.credit ? [Bucket.income, .refund, .other, .ignore] : Bucket.suggestions, id: \.self) { bucket in
                     Button(intent: CategorizeSpend(id: context.attributes.entryID, bucket: bucket, demo: context.attributes.demo)) {
                         Text(bucket.rawValue).font(.caption2.bold())
                             .frame(maxWidth: .infinity, minHeight: 30)

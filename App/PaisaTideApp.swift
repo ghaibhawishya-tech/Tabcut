@@ -318,16 +318,16 @@ struct TideHome: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(rupees(entry.amount)).font(.system(.largeTitle, design: .rounded, weight: .bold))
-                    Text(entry.payee).font(.headline)
+                    Text((entry.credit ? "From " : "To ") + entry.payee).font(.headline)
                     Text("\(entry.source.rawValue) · \(entry.date.formatted(date: .omitted, time: .shortened))")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Image(systemName: "scissors").font(.title2).foregroundStyle(CutPalette.ink)
             }
-            if !entry.credit {
+            if true {
                 Text(entry.bucket == nil ? "What was this?" : "Change category").font(.subheadline)
-                let categories: [Bucket] = all ? [.rent, .lent, .split, .food, .travel, .shopping, .other, .ignore] : Bucket.suggestions
+                let categories: [Bucket] = entry.credit ? [.income, .refund, .other, .ignore] : (all ? [.rent, .lent, .split, .food, .travel, .shopping, .other, .ignore] : Bucket.suggestions)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 105))], spacing: 9) {
                     ForEach(categories, id: \.self) { bucket in
                         Button {

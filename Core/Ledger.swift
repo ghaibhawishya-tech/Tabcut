@@ -95,7 +95,7 @@ public enum BankMessage {
         let safePayee = validatedPayee(payee)
         return Entry(amount: amount, payee: safePayee ?? (credit ? "Unknown sender" : "Unknown payee"),
                      credit: credit, date: date, source: source, reference: reference,
-                     bucket: direction.lowercased() == "refunded" ? .refund : (credit ? .income : nil))
+                     bucket: direction.lowercased() == "refunded" ? .refund : nil)
     }
 
     public static func validatedPayee(_ payee: String?) -> String? {
@@ -135,42 +135,44 @@ public struct Ledger: Codable, Sendable {
     public mutating func add(_ input: Entry) -> Import {
         if input.source == .shortcut { lastShortcut = input.date }
         let duplicate = (entries + dismissed).contains { old in
-            guard old.credit == input.credit, old.amount == input.amount else { return false }
-            if let first = old.reference, let second = input.reference { return first == second }
-            guard input.source != .cash, old.source != .cash, input.hasCounterparty else { return false }
-            return old.key == input.key && abs(old.date.timeIntervalSince(input.date)) < 90
+            guard old.source != .cash, input.source != .cash,
+                  let first = old.reference, let second = input.reference,
+                  !first.isEmpty, !second.isEmpty else { return false }
+            return first == second && old.credit == input.credit && old.amount == input.amount
         }
         guard !duplicate else { return .duplicate }
         var entry = input
-        if entry.bucket == nil, entry.hasCounterparty {
-            entry.bucket = learned[entry.key] ?? Self.merchantBucket(entry.key)
+        if entry.bucket == nil, entry.hasCounterparty, !entry.credit {
+            let history = entries.filter {
+                $0.key == entry.key && $0.amount == entry.amount &&
+                $0.credit == entry.credit && $0.bucket != nil &&
+                $0.date < entry.date && $0.source != .cash
+            }.sorted { $0.date > $1.date }
+            if history.count >= 2, let latest = history.first, let previous = history.dropFirst().first,
+               latest.bucket == previous.bucket {
+                let priorGap = latest.date.timeIntervalSince(previous.date) / 86_400
+                let nextGap = entry.date.timeIntervalSince(latest.date) / 86_400
+                if (25...35).contains(priorGap), (25...35).contains(nextGap) {
+                    entry.bucket = latest.bucket
+                }
+            }
         }
         entries.insert(entry, at: 0)
         return .added(entry)
     }
 
     public mutating func classify(_ id: UUID, as bucket: Bucket) -> Entry? {
-        guard let index = entries.firstIndex(where: { $0.id == id }), !entries[index].credit else { return nil }
+        guard let index = entries.firstIndex(where: { $0.id == id }) else { return nil }
         entries[index].bucket = bucket
         let entry = entries[index]
-        if entry.hasCounterparty, entry.source != .cash { learned[entry.key] = bucket }
         return entry
     }
 
     public mutating func undo(_ id: UUID) {
         guard let index = entries.firstIndex(where: { $0.id == id }) else { return }
         let entry = entries.remove(at: index)
-        if entry.hasCounterparty, learned[entry.key] == entry.bucket {
-            learned[entry.key] = entries.first { $0.key == entry.key && $0.bucket != nil }?.bucket
-        }
         if entry.source != .cash { dismissed.insert(entry, at: 0) }
         dismissed = Array(dismissed.prefix(200))
-    }
-
-    private static func merchantBucket(_ key: String) -> Bucket? {
-        let first = key.split(separator: " ").first.map(String.init) ?? ""
-        return ["swiggy": .food, "zomato": .food, "uber": .travel, "ola": .travel,
-                "irctc": .travel, "myntra": .shopping, "flipkart": .shopping][first]
     }
 
     public func reservedBills(on date: Date, calendar: Calendar = .current) -> [Bill] {

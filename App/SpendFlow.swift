@@ -47,7 +47,7 @@ enum SpendFlow {
             if let parsed, parsed.credit != credit { return nil }
             guard let payee = BankMessage.validatedPayee(result.content.payee), redacted.localizedCaseInsensitiveContains(payee) else { return nil }
             return Entry(amount: amount, payee: payee, credit: credit, date: parsed?.date ?? .now,
-                         source: source, reference: parsed?.reference, bucket: parsed?.bucket ?? (credit ? .income : nil))
+                         source: source, reference: parsed?.reference, bucket: parsed?.bucket)
         }
         #endif
         return nil
@@ -79,7 +79,7 @@ enum SpendFlow {
         for activity in active {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
-        let attributes = SpendActivity(entryID: entry.id, payee: entry.payee, amount: entry.amount, demo: demo)
+        let attributes = SpendActivity(entryID: entry.id, payee: entry.payee, amount: entry.amount, demo: demo, credit: entry.credit)
         let content = ActivityContent(state: SpendActivity.ContentState(category: entry.bucket?.rawValue),
                                       staleDate: .now.addingTimeInterval(entry.bucket == nil ? 3_600 : 3))
         if entry.bucket == nil {
@@ -95,15 +95,16 @@ enum SpendFlow {
             UNNotificationAction(identifier: $0.rawValue, title: $0.rawValue, options: [.authenticationRequired])
         }
         UNUserNotificationCenter.current().setNotificationCategories([
-            UNNotificationCategory(identifier: "review", actions: actions, intentIdentifiers: [])
+            UNNotificationCategory(identifier: "review", actions: actions, intentIdentifiers: []),
+            UNNotificationCategory(identifier: "credit-review", actions: [Bucket.income, .refund, .other, .ignore].map { UNNotificationAction(identifier: $0.rawValue, title: $0.rawValue, options: [.authenticationRequired]) }, intentIdentifiers: [])
         ])
     }
 
     private static func sendReview(_ entry: Entry, demo: Bool) async {
         let note = UNMutableNotificationContent()
-        note.title = "\(rupees(entry.amount)) to \(entry.payee)"
+        note.title = "\(rupees(entry.amount)) \(entry.credit ? "from" : "to") \(entry.payee)"
         note.body = "What was this?"
-        note.categoryIdentifier = "review"
+        note.categoryIdentifier = entry.credit ? "credit-review" : "review"
         note.userInfo = ["entry": entry.id.uuidString, "demo": demo]
         try? await UNUserNotificationCenter.current().add(.init(identifier: entry.id.uuidString, content: note, trigger: nil))
     }

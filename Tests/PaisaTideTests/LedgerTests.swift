@@ -32,9 +32,35 @@ final class LedgerTests: XCTestCase {
         guard case .duplicate = ledger.add(copy) else { return XCTFail("Expected duplicate") }
         let second = try XCTUnwrap(BankMessage.parse(sample + "123456789013", source: .shortcut, date: now))
         guard case let .added(learned) = ledger.add(second) else { return XCTFail("Expected distinct payment") }
-        XCTAssertEqual(learned.bucket, .rent)
+        XCTAssertNil(learned.bucket)
         ledger.undo(second.id)
         XCTAssertEqual(ledger.entries.count, 1)
+    }
+
+    func testContextAndReferences() throws {
+        var ledger = Ledger()
+        let calendar = Calendar(identifier: .gregorian)
+        let start = Date(timeIntervalSince1970: 1_700_000_000)
+        for offset in [0, 30] {
+            let date = try XCTUnwrap(calendar.date(byAdding: .day, value: offset, to: start))
+            guard case let .added(entry) = ledger.add(.init(amount: 1_500_000, payee: "Rahul", date: date, source: .shortcut, reference: String(10000000 + offset))) else { return XCTFail() }
+            XCTAssertNil(entry.bucket)
+            _ = ledger.classify(entry.id, as: .rent)
+        }
+        let next = try XCTUnwrap(calendar.date(byAdding: .day, value: 60, to: start))
+        guard case let .added(recurring) = ledger.add(.init(amount: 1_500_000, payee: "Rahul", date: next, source: .shortcut, reference: "10000060")) else { return XCTFail() }
+        XCTAssertEqual(recurring.bucket, .rent)
+        guard case let .added(dinner) = ledger.add(.init(amount: 50_000, payee: "Rahul", date: next, source: .shortcut)) else { return XCTFail() }
+        XCTAssertNil(dinner.bucket)
+        guard case let .added(received) = ledger.add(.init(amount: 120_000, payee: "Rahul", credit: true, date: next, source: .shortcut)) else { return XCTFail() }
+        XCTAssertNil(received.bucket)
+        XCTAssertNotNil(ledger.classify(received.id, as: .other))
+        guard case .added = ledger.add(.init(amount: 50_000, payee: "Rahul", date: next, source: .shortcut)) else { return XCTFail("Unreferenced payments must stay separate") }
+        guard case .duplicate = ledger.add(.init(amount: 1_500_000, payee: "Rahul", date: next, source: .pasted, reference: "10000060")) else { return XCTFail("Reference should deduplicate") }
+        _ = ledger.classify(recurring.id, as: .food)
+        let following = try XCTUnwrap(calendar.date(byAdding: .day, value: 90, to: start))
+        guard case let .added(uncertain) = ledger.add(.init(amount: 1_500_000, payee: "Rahul", date: following, source: .shortcut)) else { return XCTFail() }
+        XCTAssertNil(uncertain.bucket)
     }
 
     func testSafeToSpendReservesBillsAndSavings() throws {

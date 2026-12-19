@@ -12,6 +12,7 @@ struct SpendActivity: ActivityAttributes {
     var payee: String
     var amount: Int
     var demo: Bool
+    var credit: Bool
 }
 
 extension Bucket {
