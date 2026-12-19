@@ -12,11 +12,11 @@
 <section class="scene"><div><div class="eyebrow">ACTUAL APP · DEMO LEDGER</div><h1>Know what’s left.</h1><p>Your daily estimate updates. Bank references help catch duplicates, and the ledger stays on your phone.</p></div><img class="phone" src="assets/today.png"></section>
 <section class="scene"><div><div class="eyebrow">FUTURE CONCEPT</div><h1>Ask in your own words.</h1><p>Semantic search for your spending.</p></div><div class="card"><strong>What did I spend on dinner with Rahul?</strong><p>Food · Rahul · ₹500</p><small>Context match</small><div class="slider"><i></i></div><small>Broader matches ↔ Exact context</small></div></section>
 <section class="scene launch"><div><img src="assets/icon.png"><h1>Tabcut.</h1><p>Spend with intent.</p><span class="chip">Try the demo at ghaibhawishya-tech.github.io/paisatide-site</span></div></section>
-<script>
+<section class="scene"><div><div class="eyebrow">THE EVERYDAY PUZZLE</div><h1>Small spends. Big blur.</h1><p>Coffee. Rides. Dinner. The details add up before you have time to remember them.</p></div><div class="card lime">₹120 coffee<br>₹280 ride<br>₹500 dinner</div></section><section class="scene"><div><div class="eyebrow">A SIMPLE SETUP</div><h1>Your bank text starts it.</h1><p>Set up your personal Message automation in Apple Shortcuts.</p></div><div class="card lime">MESSAGE → IMPORT BANK MESSAGE</div></section><section class="scene"><div><div class="eyebrow">ON-DEVICE READING</div><h1>Details, caught.</h1><p>Tabcut reads the amount, counterparty and direction on your phone.</p></div><div class="card lime">₹500 · Rahul · Outgoing</div></section><section class="scene"><div><div class="eyebrow">LIVE ACTIVITY</div><h1>The right moment.</h1><p>A payment arrives and Tabcut can present a review on your iPhone.</p></div><div class="card lime">₹500 to Rahul<br>What was this?</div></section><section class="scene"><div><div class="eyebrow">ONE TAP</div><h1>Give it context.</h1><p>Choose a category when Tabcut is unsure.</p></div><div class="card lime">Rent &nbsp; Lent &nbsp; Split &nbsp; <b>Food ✓</b></div></section><section class="scene"><div><div class="eyebrow">CONTEXTUAL MEMORY</div><h1>The amount matters.</h1><p>Two matching monthly payments can establish a recurring pattern.</p></div><div class="card lime">₹15,000 · Rahul · Monthly<br>Rent · recurring pattern</div></section><section class="scene"><div><div class="eyebrow">A NEW PAYMENT</div><h1>Same person. New question.</h1><p>A different amount, direction or timing can go back to review.</p></div><div class="card lime">₹500 · Rahul<br>What was this?</div></section><section class="scene"><div><div class="eyebrow">YOUR DAILY PICTURE</div><h1>Make room to spend.</h1><p>Start with your balance. Reserve upcoming bills and savings until payday.</p></div><div class="card lime">SAFE TO SPEND TODAY<br><span class="amount">₹600</span></div></section><section class="scene"><div><div class="eyebrow">CASH CHECK-IN</div><h1>Cash counts too.</h1><p>Add a cash expense and set an evening reminder.</p></div><div class="card lime">Any cash spends today?</div></section><section class="scene"><div><div class="eyebrow">BUILT FOR TRUST</div><h1>Every payment matters.</h1><p>Matching bank references can identify duplicate imports. Payments without references stay separate.</p></div><div class="card lime">Reference matched ✓<br>Duplicate import detected</div></section><section class="scene"><div><div class="eyebrow">ON YOUR IPHONE</div><h1>Your money. Your device.</h1><p>Your transactions and learned patterns are stored on your iPhone.</p></div><div class="card lime">NO ACCOUNT<br>NO ADS<br>NO LOAN OFFERS</div></section><section class="scene"><div><div class="eyebrow">FUTURE CONCEPT</div><h1>Ask in your own words.</h1><p>Explore a future search experience and a slider for broader or closer context.</p></div><div class="card lime">Dinner with Rahul?<br>Food · Rahul · ₹500<br>○ ━━━━━ ● ━━━━━ ○</div></section><section class="scene"><div><div class="eyebrow">GET STARTED</div><h1>Spend with intent.</h1><p>A calmer way to keep up with everyday payments.</p></div><div class="card lime">Tabcut ✂</div></section><script>
 const scenes = [...document.querySelectorAll('.scene')];
-const beats = [0,6,10,14,19,24,32,37,41];
+const beats = [0,6,10,14,19,24,32,37,41,48,55,62,69,76,83,90,97,104,111,118,126,134];
 window.renderAt = time => {
- const shot = Math.min(7, beats.findLastIndex(beat => time >= beat));
+ const shot = Math.min(scenes.length - 1, beats.findLastIndex(beat => time >= beat));
  const local = time - beats[shot];
  const progress = Math.min(1, local / .5);
  const eased = 1 - (1 - progress) ** 3;
@@ -24,7 +24,7 @@ window.renderAt = time => {
   scene.style.display = index === shot ? 'grid' : 'none';
   if (index !== shot) continue;
   [...scene.children].forEach((el, i) => {
-   el.style.transform = 'translateY(' + (1-eased)*(16+i*21) + 'px) scale(' + (.97+.03*eased) + ')';
+   el.style.transform = 'translateY(' + (1-eased)*(16+i*21) + 'px) scale(' + (.97+.03*eased + Math.min(local, 7)*.0015) + ')';
    el.style.opacity = .45 + .55 * eased;
   });
   const island = scene.querySelector('.island');
@@ -45,7 +45,7 @@ window.renderAt = time => {
 const playback = !new URLSearchParams(location.search).has('render');
 if(playback) {
  const started=performance.now();
- function step(now){renderAt(((now-started)/1000)%41);requestAnimationFrame(step)}
+ function step(now){renderAt(((now-started)/1000)%134);requestAnimationFrame(step)}
  requestAnimationFrame(step);
 } else renderAt(0);
 </script>

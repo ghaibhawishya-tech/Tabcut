@@ -1,0 +1,15 @@
+Every day, the smallest payments are the easiest to forget. A coffee, a ride, dinner with a friend. Each one takes seconds, but together they leave a puzzle. Where did it all go? Tabcut begins with the message your bank already sends.
+
+Once you've set up your personal automation in Shortcuts, a matching bank message can reach Tabcut. It reads the details on your phone, including the amount, the person or shop, and whether money came in or went out.
+
+When a transaction needs your attention, Tabcut can show a Live Activity and an in-app prompt. Choose a category in one tap. A five hundred rupee dinner with Rahul shouldn't become rent just because you pay Rahul rent too.
+
+Tabcut looks for context. Two matching monthly payments with the same amount and category can establish a pattern. A different amount, a different timing, or a correction calls for another look. Incoming transfers can be reviewed separately.
+
+Your daily number starts with the balance you enter. It accounts for upcoming bills, savings and the time until payday. Add cash spends too, and use the evening reminder to catch what a bank message can't see.
+
+When bank references match, duplicate imports can be detected. Without a reference, payments stay separate. Your ledger and your learned patterns live on your iPhone.
+
+Looking ahead, imagine asking your spending questions in everyday language. How much did dinner with Rahul cost? A future search experience could bring the right transactions into focus, with a slider to explore broader or closer matches.
+
+Spend less time piecing it together. Tabcut. Spend with intent.
