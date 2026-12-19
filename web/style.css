@@ -28,7 +28,7 @@ em{color:inherit;font:inherit}
 .primary:hover{transform:translateY(-3px);box-shadow:4px 5px 0 var(--ink)}
 .micro{color:var(--muted);font-size:12px;margin:12px 0 0}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 0 17px;min-width:0;scroll-margin:24px}
- .cut-art{position:absolute;inset:8% 0 11%;pointer-events:none;background:var(--orchid);border:1px solid var(--ink)}
+.cut-art{position:absolute;inset:8% 0 11%;pointer-events:none;background:var(--orchid);border:1px solid var(--ink)}
 .cut-line{position:absolute;top:12%;left:-10%;width:115%;border-top:2px dashed var(--ink);transform:rotate(17deg)}
 .envelope{position:absolute;bottom:5%;left:-10%;width:59%;aspect-ratio:1.45;background:var(--bg);border:2px solid var(--ink);transform:rotate(-14deg);box-shadow:5px 6px 0 var(--ink);animation:cut-slip 6s var(--ease) infinite alternate}
 .envelope::after,.envelope::before{content:"";position:absolute;inset:auto 0 0;height:70%;background:var(--bg);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2}
@@ -116,3 +116,8 @@ h2 em{background:var(--lime);padding-inline:.06em}
 .privacy p:not(.eyebrow){color:#34283a}
 @media(max-width:850px){h1{font-size:clamp(62px,10vw,102px)}}
 @media(max-width:650px){h1{font-size:clamp(63px,14vw,105px)}.envelope{left:1%;bottom:8%;width:55%}}
+
+.phone-tabs{position:absolute;inset:auto 15px 17px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-top:1px solid var(--ink);padding-top:4px;color:var(--muted);font-size:8px;text-align:center}
+.phone-tabs span{line-height:1.25;padding:3px}
+.phone-tabs span:first-child{color:var(--ink);background:var(--lime);font-weight:750}
+.phone-tabs b{display:block;font:700 13px/1.1 system-ui}

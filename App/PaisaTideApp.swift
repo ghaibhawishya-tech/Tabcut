@@ -49,6 +49,7 @@ struct TideHome: View {
 
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var budgetSize = 67.0
     @AppStorage("demoMode") private var demo = false
     @State private var ledger = Ledger()
     @State private var page: Page = .today
@@ -161,11 +162,9 @@ struct TideHome: View {
                     VStack(alignment: .leading, spacing: 9) {
                         Text("Safe to spend today").font(.headline.weight(.heavy))
                         Text(amount.map(rupees) ?? "—")
-                            .font(.system(.largeTitle, weight: .black))
+                            .font(.system(size: budgetSize, weight: .black))
                             .fontWidth(.condensed)
                             .monospacedDigit()
-                            .scaleEffect(1.24, anchor: .leading)
-                            .padding(.vertical, 5)
                             .contentTransition(reduceMotion ? .identity : .numericText())
                             .minimumScaleFactor(0.56).lineLimit(1)
                         Text(amount == nil ? "Set your budget ↗" : "Through \(ledger.budget.until.formatted(.dateTime.day().month(.abbreviated)))")
