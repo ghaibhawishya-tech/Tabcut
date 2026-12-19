@@ -297,7 +297,17 @@ struct TideHome: View {
                 sheet = nil
                 page = .review
                 do {
-                    _ = try await SpendFlow.add("INR 2,000 debited from A/c XX1234 to Rahul via UPI.", source: .demo)
+                    try await SpendFlow.demoVault.change { ledger in
+                        guard ledger.budget.openingBalance == nil else { return }
+                        let calendar = Calendar.current
+                        ledger.budget.openingBalance = 1_000_000
+                        ledger.budget.starts = .now
+                        ledger.budget.until = calendar.date(byAdding: .day, value: 10, to: .now) ?? .now
+                        ledger.budget.savings = 50_000
+                        ledger.budget.bills = [.init(name: "Bills", amount: 100_000, date: .now)]
+                    }
+                    let reference = Int.random(in: 100_000_000...999_999_999)
+                    _ = try await SpendFlow.add("INR 2,000 debited from A/c XX1234 to Rahul via UPI Ref \(reference)", source: .demo)
                     await reload()
                 } catch { status = error.localizedDescription }
             }

@@ -13,6 +13,7 @@
 		40A15366364F94D2E866E5FA /* TideWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1F2240A73AA439814730407 /* TideWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		572F69964DC5967860F14335 /* TideCore in Frameworks */ = {isa = PBXBuildFile; productRef = 77D32DF0B54F6A453C381253 /* TideCore */; };
 		81034A5107F38E469323791C /* PaisaTideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E121233ED5EE500028006657 /* PaisaTideApp.swift */; };
+		A42857E14EA645709B2A16AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0403C3AA796AAD4A35808BF7 /* Assets.xcassets */; };
 		AB1CBBD06033556EFEC78574 /* TideWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F38FBC66E45A6D4C8598243 /* TideWidget.swift */; };
 		AD655033072FF0BE724ECCE4 /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D19CCFCB6065E6AC622F031 /* Panels.swift */; };
 		E934DA87ED63BB5388EE7315 /* SpendFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB12E898E6EF5A1C66D457F0 /* SpendFlow.swift */; };
@@ -43,6 +44,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0403C3AA796AAD4A35808BF7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0EB14E439EFF2A2F8ECB9218 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0F38FBC66E45A6D4C8598243 /* TideWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideWidget.swift; sourceTree = "<group>"; };
 		1D19CCFCB6065E6AC622F031 /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 		D5B37D2BC5B726AD893D7E53 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				0403C3AA796AAD4A35808BF7 /* Assets.xcassets */,
 				8BC0EDC8F90562F29CEB0E0C /* Info.plist */,
 				E121233ED5EE500028006657 /* PaisaTideApp.swift */,
 				1D19CCFCB6065E6AC622F031 /* Panels.swift */,
@@ -158,6 +161,7 @@
 			buildConfigurationList = C40C7E3502172632C607E8A3 /* Build configuration list for PBXNativeTarget "PaisaTide" */;
 			buildPhases = (
 				EE74B91A3E32FD29A2D60156 /* Sources */,
+				A1EC132AEFCB4F2AE587FD7F /* Resources */,
 				FE398D3EB30AA36F56483654 /* Frameworks */,
 				DB6D31598E629466F84244A3 /* Embed Foundation Extensions */,
 			);
@@ -213,6 +217,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1EC132AEFCB4F2AE587FD7F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A42857E14EA645709B2A16AE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		71418647F72DEC6393BCA855 /* Sources */ = {

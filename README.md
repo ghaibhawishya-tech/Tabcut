@@ -4,11 +4,11 @@ PaisaTide is a private, iPhone-first expense tracker for UPI payments. It catche
 
 ## Run it on your iPhone
 
-1. Install Xcode 26 or later. Use a version compatible with both your Mac and the iPhone’s iOS version. The app requires iOS 18 or later.
+1. Install Xcode 26 or later. On macOS 26.5, download Xcode 26.6 from [Apple Developer Downloads](https://developer.apple.com/download/all/?q=Xcode%2026.6). Use a version compatible with both your Mac and the iPhone’s iOS version. The app requires iOS 18 or later.
 2. Open `PaisaTide.xcodeproj`. In **Xcode → Settings → Accounts**, add your Apple Account.
 3. Under **Signing & Capabilities**, select your team on both the **PaisaTide** and **TideWidget** targets. A Personal Team is sufficient for local testing. If your team needs different bundle IDs, keep the extension ID prefixed by the app ID.
 4. Connect your unlocked iPhone, approve **Trust This Computer**, and enable **Settings → Privacy & Security → Developer Mode** if prompted. Select your iPhone with the PaisaTide scheme and press **⌘R**.
-5. Tap **+ → SMS setup → Try the Rahul demo**. Pick **Rent** and check that the transaction appears in Today. Try it again after the duplicate window (90 seconds) to see the category applied automatically. Demo entries live separately from real entries.
+5. Tap **+ → SMS setup → Try the Rahul demo**. Pick **Rent** and check that the transaction appears in Today. Run the demo again to see the category applied automatically. Demo entries live separately from real entries.
 6. Follow **SMS setup** on the device to create the personal Message automation. Send a ₹1 UPI payment and verify the parsed amount, source, and last-caught time. Test with the phone locked and unlocked and check the expanded Dynamic Island on an iPhone that has one.
 
 Apple setup references: [Run on a physical device](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices), [Xcode compatibility](https://developer.apple.com/support/xcode/), [Shortcuts Message triggers](https://support.apple.com/guide/shortcuts/communication-triggers-apdd711f9dff/ios).
