@@ -325,7 +325,7 @@ struct TideHome: View {
                 Spacer()
                 Image(systemName: "scissors").font(.title2).foregroundStyle(CutPalette.ink)
             }
-            if true {
+            Group {
                 Text(entry.bucket == nil ? "What was this?" : "Change category").font(.subheadline)
                 let categories: [Bucket] = entry.credit ? [.income, .refund, .other, .ignore] : (all ? [.rent, .lent, .split, .food, .travel, .shopping, .other, .ignore] : Bucket.suggestions)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 105))], spacing: 9) {
