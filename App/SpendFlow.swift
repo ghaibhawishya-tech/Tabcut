@@ -8,6 +8,7 @@ import FoundationModels
 #endif
 
 extension Notification.Name {
+    static let paymentCaught = Notification.Name("paymentCaught")
     static let ledgerChanged = Notification.Name("ledgerChanged")
 }
 
@@ -28,6 +29,9 @@ enum SpendFlow {
         switch result {
         case .duplicate: return "Already caught."
         case let .added(saved):
+            await MainActor.run {
+                NotificationCenter.default.post(name: .paymentCaught, object: saved, userInfo: ["demo": demo])
+            }
             await present(saved, demo: demo)
             return saved.bucket == nil ? "Caught. Ready to review." : "Logged as \(saved.bucket?.rawValue ?? "Other")."
         }
@@ -83,7 +87,11 @@ enum SpendFlow {
         let content = ActivityContent(state: SpendActivity.ContentState(category: entry.bucket?.rawValue),
                                       staleDate: .now.addingTimeInterval(entry.bucket == nil ? 3_600 : 3))
         if entry.bucket == nil {
-            _ = try? Activity.request(attributes: attributes, content: content, pushType: nil)
+            if let activity = try? Activity.request(attributes: attributes, content: content, pushType: nil) {
+                await activity.update(content, alertConfiguration: AlertConfiguration(
+                    title: "Payment caught", body: "Review this transaction in Tabcut.", sound: .default
+                ))
+            }
         } else {
             // Transient activities end automatically when a person moves on.
             _ = try? Activity.request(attributes: attributes, content: content, pushType: nil, style: .transient)

@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Tabcut launch film</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#17131a;font-family:system-ui;overflow:hidden}.scene{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:8vh 8vw}.scene:nth-child(2n){background:#d1a2f7}.brand{position:absolute;top:6vh;left:8vw;font-weight:950;letter-spacing:-.05em;font-size:4vmin;z-index:3}.eyebrow{font-size:2.1vmin;letter-spacing:.14em;font-weight:850}h1{font:900 11vmin/.92 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:2vh 0 3vh}p{font-size:3vmin;line-height:1.35}.card{background:#fffefa;border:2px solid #17131a;box-shadow:1.4vmin 1.4vmin #17131a;padding:3vmin;font-size:3vmin}.lime{background:#d2fc3d}.ink{background:#17131a;color:white;border-radius:4vmin}.rows{display:grid;gap:1.5vmin}.chip{display:inline-block;background:#d2fc3d;color:#17131a;padding:1vmin 2vmin;font-weight:900}.capture{position:relative;justify-self:center}.capture .phone{display:block}.tap-ring{position:absolute;left:70%;top:54%;width:4vmin;height:4vmin;border:3px solid #7132a2;border-radius:50%;pointer-events:none;opacity:0}.phone{height:77vh;max-width:100%;object-fit:contain;justify-self:center;border-radius:5vh;outline:0.6vmin solid #17131a}.amount{font:900 11vmin/.95 Impact,sans-serif}.launch{grid-template-columns:1fr;place-items:center;text-align:center}.launch img{width:14vmin;border-radius:3vmin}.photo{width:100%;max-height:67vh;object-fit:cover;border:2px solid #17131a;box-shadow:1.4vmin 1.4vmin #17131a}.island{transform-origin:top center;box-shadow:none;border:0;overflow:hidden}.island-frame{background:#faf9f5;border:.8vmin solid #17131a;border-radius:6vmin;height:65vh;width:min(100%,46vmin);justify-self:center;padding:2vmin;box-shadow:1.4vmin 1.4vmin #17131a}.island-frame .amount{margin:1vmin 0}.island-frame p{margin-block:1vmin}.status{font-size:1.8vmin;font-weight:800;margin:0 1vmin 1.5vmin}.island-frame .chip{font-size:2vmin}.slider{height:1vmin;background:#d1a2f7;margin:2vmin 0;position:relative}.slider i{position:absolute;top:-.5vmin;left:62%;height:2vmin;width:2vmin;border-radius:50%;background:#17131a}
+@media (orientation:portrait){.scene{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:3vh;padding:14vh 8vw 10vh}.scene.launch{grid-template-rows:1fr}.phone{height:51vh}.photo{max-height:46vh}.brand{top:7vh}h1{font-size:13vmin}.card,p{font-size:4vmin}.eyebrow{font-size:2.8vmin}}
+</style>
+<div class="brand">Tabcut<span style="color:#733ba0">.</span></div>
+<section class="scene"><div><div class="eyebrow">THE EVERYDAY PROBLEM</div><h1>Pay in seconds.<br>Track it later?</h1><p>Every quick payment leaves one more thing to remember.</p></div><div class="rows"><div class="card">Lunch with Rahul?</div><div class="card">Which one was rent?</div><div class="card lime">What can I spend today?</div></div></section>
+<section class="scene"><div><div class="eyebrow">DEMO PAYMENT · UPI</div><h1>₹500.<br>Done.</h1><div class="chip">✓ Paid to Rahul</div></div><img class="photo" src="assets/payment.png" onerror="this.src='assets/icon.png'"></section>
+<section class="scene"><div><div class="eyebrow">BANK SMS · SAMPLE</div><h1>A text.<br>Three details.</h1></div><div class="rows"><div class="card">INR 500 debited to Rahul via UPI</div><div class="card lime">₹500 &nbsp; · &nbsp; Rahul &nbsp; · &nbsp; Outgoing</div></div></section>
+<section class="scene"><div><div class="eyebrow">LIVE ACTIVITY · VISUALIZATION</div><h1>Caught.<br>Right here.</h1><p>Review from your iPhone when Tabcut catches a new payment.</p></div><div class="island-frame"><div class="status">9:41</div><div class="card ink island"><span class="chip">✂ PAYMENT CAUGHT</span><p class="amount">₹500</p><p>To Rahul · What was this?</p><span class="chip">Food ↗</span></div></div></section>
+<section class="scene"><div><div class="eyebrow">ACTUAL APP · DEMO LEDGER</div><h1>Dinner.<br>Tap Food.</h1><p>One answer gives Tabcut context. The next payment still has to fit the pattern.</p><div class="chip">₹15,000 monthly rent ≠ ₹500 dinner</div></div><div class="capture"><img class="phone" src="assets/review.png"><i class="tap-ring"></i></div></section>
+<section class="scene"><div><div class="eyebrow">ACTUAL APP · DEMO LEDGER</div><h1>Know what’s left.</h1><p>Your daily estimate updates. Bank references help catch duplicates, and the ledger stays on your phone.</p></div><img class="phone" src="assets/today.png"></section>
+<section class="scene"><div><div class="eyebrow">FUTURE CONCEPT</div><h1>Ask in your own words.</h1><p>Semantic search for your spending.</p></div><div class="card"><strong>What did I spend on dinner with Rahul?</strong><p>Food · Rahul · ₹500</p><small>Context match</small><div class="slider"><i></i></div><small>Broader matches ↔ Exact context</small></div></section>
+<section class="scene launch"><div><img src="assets/icon.png"><h1>Tabcut.</h1><p>Spend with intent.</p><span class="chip">Try the demo at ghaibhawishya-tech.github.io/paisatide-site</span></div></section>
+<script>
+const scenes = [...document.querySelectorAll('.scene')];
+const beats = [0,6,10,14,19,24,32,37,41];
+window.renderAt = time => {
+ const shot = Math.min(7, beats.findLastIndex(beat => time >= beat));
+ const local = time - beats[shot];
+ const progress = Math.min(1, local / .5);
+ const eased = 1 - (1 - progress) ** 3;
+ for (const [index, scene] of scenes.entries()) {
+  scene.style.display = index === shot ? 'grid' : 'none';
+  if (index !== shot) continue;
+  [...scene.children].forEach((el, i) => {
+   el.style.transform = 'translateY(' + (1-eased)*(16+i*21) + 'px) scale(' + (.97+.03*eased) + ')';
+   el.style.opacity = .45 + .55 * eased;
+  });
+  const island = scene.querySelector('.island');
+  if (island) {
+   const expansion = 1 - (1 - Math.min(1, local / .75)) ** 3;
+   island.style.clipPath = 'inset(0 ' + (1-expansion)*32 + '% ' + (1-expansion)*86 + '% round 3vmin)';
+  }
+  const tap = scene.querySelector('.tap-ring');
+  if (tap) {
+   const progress = (local - 2) / .48;
+   tap.style.opacity = progress >= 0 && progress <= 1 ? 1-progress : 0;
+   tap.style.transform = 'translate(-50%, -50%) scale(' + (.65 + Math.max(0, progress)) + ')';
+  }
+  const slider = scene.querySelector('.slider i');
+  if (slider) slider.style.left = 25 + 43 * (1 - Math.pow(1 - Math.min(1, local / 2), 3)) + '%';
+ }
+};
+const playback = !new URLSearchParams(location.search).has('render');
+if(playback) {
+ const started=performance.now();
+ function step(now){renderAt(((now-started)/1000)%41);requestAnimationFrame(step)}
+ requestAnimationFrame(step);
+} else renderAt(0);
+</script>

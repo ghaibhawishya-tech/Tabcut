@@ -57,6 +57,7 @@ struct TideHome: View {
     @State private var feedback = 0
     @State private var status: String?
     @State private var selection: Entry?
+    @State private var caught: Entry?
     enum Panel: String, Identifiable {
         case setup, budget, cash, paste
         var id: String { rawValue }
@@ -91,6 +92,47 @@ struct TideHome: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { tabs }
         .task(id: demo) { await reload() }
         .onChange(of: phase) { _, phase in if phase == .active { Task { await reload() } } }
+        .overlay(alignment: .top) {
+            if let caught {
+                HStack(spacing: 12) {
+                    Button {
+                        page = .review
+                        selection = caught
+                        self.caught = nil
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "scissors").foregroundStyle(CutPalette.lime)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Payment caught").font(.caption.bold())
+                                Text("\(rupees(caught.amount)) · \(caught.payee)").font(.headline)
+                            }
+                            Spacer(minLength: 4)
+                            Image(systemName: "arrow.up.right").font(.caption.bold())
+                        }.frame(minHeight: 44)
+                    }.buttonStyle(.plain)
+                    Button { self.caught = nil } label: {
+                        Image(systemName: "xmark").frame(width: 44, height: 44)
+                    }.buttonStyle(.plain).accessibilityLabel("Dismiss payment")
+                }
+                .padding(.leading, 15).padding(.vertical, 6)
+                .foregroundStyle(.white)
+                .background(CutPalette.ink, in: RoundedRectangle(cornerRadius: 22))
+                .padding(.horizontal, 16).padding(.top, 4)
+                .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.78), value: caught?.id)
+        .task(id: caught?.id) {
+            guard let id = caught?.id else { return }
+            do { try await Task.sleep(for: .seconds(7)) } catch { return }
+            if caught?.id == id { caught = nil }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .paymentCaught)) { notice in
+            if phase == .active, notice.userInfo?["demo"] as? Bool == demo,
+               let entry = notice.object as? Entry, entry.bucket == nil {
+                caught = entry
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .ledgerChanged)) { _ in Task { await reload() } }
         .onReceive(NotificationCenter.default.publisher(for: .openTide)) { note in
             if note.object as? String == "cash" { sheet = .cash } else { page = .review }
@@ -305,7 +347,7 @@ struct TideHome: View {
                         ledger.budget.bills = [.init(name: "Bills", amount: 100_000, date: .now)]
                     }
                     let reference = Int.random(in: 100_000_000...999_999_999)
-                    _ = try await SpendFlow.add("INR 2,000 debited from A/c XX1234 to Rahul via UPI Ref \(reference)", source: .demo)
+                    _ = try await SpendFlow.add("INR 500 debited from A/c XX1234 to Rahul via UPI Ref \(reference)", source: .demo)
                     await reload()
                 } catch { status = error.localizedDescription }
             }
